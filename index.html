@@ -64,13 +64,14 @@ body:has(#app.home-mode){padding:0;background:#18233d}
 #app.home-mode main{padding:0;align-items:stretch;justify-content:stretch}
 #app.home-mode .panel{width:100%;max-width:none;min-height:100svh;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 #home{width:100%;height:100%;}
-.home-art{position:relative;width:100%;height:100svh;min-height:420px;overflow:hidden;background-color:#18233d;background-image:url("home-screen.webp");background-position:center center;background-repeat:no-repeat;background-size:cover}
+.home-art{position:relative;width:100%;height:100svh;min-height:420px;overflow:hidden;background-color:#18233d;background-image:url("home-screen.webp");background-position:center center;background-repeat:no-repeat;background-size:contain}
 .home-actions{position:absolute;right:5.5%;bottom:9%;width:min(34%,360px);display:grid;gap:12px;margin:0}
 .home-actions button{font-size:clamp(12px,1.6vw,18px);padding:clamp(10px,1.6vw,17px);border-radius:14px;box-shadow:0 4px 0 rgba(10,15,35,.35);background:rgba(28,20,75,.92);border:2px solid #f4c7ff;color:#fff}
 .home-actions .primary{background:#5b20d8;color:#fff;border-color:#f5d6ff;box-shadow:0 4px 0 #281064}
 .home-status{position:absolute;right:5.5%;bottom:2%;width:min(34%,360px);margin:0;text-align:center;color:#fff;font-size:clamp(9px,1vw,12px);text-shadow:0 1px 4px #000;background:rgba(15,23,42,.62);border-radius:8px;padding:5px}
 #intermissionBar{z-index:2}
-@media(orientation:portrait){.home-art{height:100svh;background-size:auto 100%;background-position:center center}.home-actions{right:5%;bottom:7%;width:43%;gap:8px}.home-status{right:5%;bottom:1%;width:43%}}
+@media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 3/2){.home-actions{bottom:14%}.home-status{bottom:7%}}
+@media(orientation:portrait){.home-art{height:100svh;background-size:contain;background-position:center center}.home-actions{right:5%;bottom:7%;width:43%;gap:8px}.home-status{right:5%;bottom:1%;width:43%}}
 
 </style>
 </head>
