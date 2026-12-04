@@ -59,21 +59,22 @@ footer{text-align:center;color:#8291ab;font-size:10px;letter-spacing:.12em;paddi
 </style>
 </head>
 <body>
-<div id="app">
+<div id="app" class="home-mode">
 <header><div class="brand">YOUR PERSONAL EDITION</div><div class="header-tag">MOVIE TRIVIA NIGHT</div></header>
 <main><div class="panel">
 <section id="home" class="screen active">
- <div class="hero"><div class="mickey">✦ ✧ ✦</div><h1>SCENE IT?<span>THE DISNEY EDITION</span></h1><p class="subtitle">A little movie magic. A lot of trivia.</p></div>
- <div class="actions">
-  <button class="primary" id="startBtn">▶ &nbsp; START GAME</button>
-  <button class="secondary" id="settingsBtn">⚙ &nbsp; SETTINGS</button>
-  <button class="secondary" id="libraryBtn">▣ &nbsp; QUESTION LIBRARY</button>
- </div>
- <p class="small-note" id="homeStatus">Add your video questions in the Question Library to get started.</p>
- <div id="intermissionBar" style="display:none;margin-top:22px;text-align:center;border-top:1px solid var(--line);padding-top:18px">
-  <div style="color:var(--gold);font-weight:900;letter-spacing:.1em;font-size:12px">NEXT QUESTION STARTS IN</div>
-  <div class="countdown" id="countdown" style="margin:10px">5</div>
-  <button class="danger" id="endBtn">■ &nbsp; END GAME</button>
+ <div class="home-art" role="img" aria-label="Custom Disney Scene It game artwork">
+  <div class="home-actions">
+   <button class="primary" id="startBtn">▶ &nbsp; START GAME</button>
+   <button id="settingsBtn">⚙ &nbsp; SETTINGS</button>
+   <button id="libraryBtn">▣ &nbsp; QUESTION LIBRARY</button>
+  </div>
+  <p class="home-status" id="homeStatus">Add your video questions in the Question Library to get started.</p>
+  <div id="intermissionBar" style="display:none;position:absolute;right:5.5%;bottom:2%;width:min(34%,330px);text-align:center;background:rgba(15,23,42,.9);border:1px solid #f2c66d;border-radius:14px;padding:8px;color:#fff7e8">
+   <div style="color:#f2c66d;font-weight:900;letter-spacing:.1em;font-size:11px">NEXT QUESTION STARTS IN</div>
+   <div class="countdown" id="countdown" style="margin:5px;font-size:42px">5</div>
+   <button class="danger" id="endBtn" style="padding:8px 12px">■ &nbsp; END GAME</button>
+  </div>
  </div>
 </section>
 <section id="settings" class="screen">
@@ -113,7 +114,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block'
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
 function getAll(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');$('app').classList.toggle('home-mode',id==='home')}
 function saveCategories(){localStorage.setItem('sceneItCategories',JSON.stringify([...selected]))}
 function renderCategories(){const wrap=$('categorySettings');wrap.innerHTML='';categories.forEach(c=>{const label=document.createElement('label');label.className='category';const input=document.createElement('input');input.type='checkbox';input.checked=selected.has(c.name);input.addEventListener('change',()=>{if(input.checked)selected.add(c.name);else selected.delete(c.name);saveCategories()});const icon=document.createElement('span');icon.className='cat-emoji';icon.textContent=c.emoji;const text=document.createElement('span');text.innerHTML='<span class="cat-name"></span><div class="cat-desc"></div>';text.querySelector('.cat-name').textContent=c.name;text.querySelector('.cat-desc').textContent=c.desc;label.append(input,icon,text);wrap.append(label)})}
 function refreshHome(){const eligible=questions.filter(q=>selected.has(q.category));$('homeStatus').textContent=questions.length?`${questions.length} videos in your library • ${eligible.length} available with current categories`:'Add your video questions in the Question Library to get started.';$('startBtn').disabled=eligible.length===0}
