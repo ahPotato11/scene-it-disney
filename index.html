@@ -73,6 +73,11 @@ body:has(#app.home-mode){padding:0;background:#18233d}
 @media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 3/2){.home-actions{bottom:14%}.home-status{bottom:7%}}
 @media(orientation:portrait){.home-art{height:100svh;background-size:contain;background-position:center center}.home-actions{right:5%;bottom:7%;width:43%;gap:8px}.home-status{right:5%;bottom:1%;width:43%}}
 
+/* Ensure fixed question playback is positioned against the viewport, not the blurred game panel.
+   backdrop-filter on an ancestor creates a containing block for position:fixed. */
+#app:has(#videoScreen.active){max-width:none;width:100%;min-height:0;margin:0}
+#app:has(#videoScreen.active) main{padding:0;display:block;min-height:0}
+#app:has(#videoScreen.active) .panel{width:100%;max-width:none;min-height:0;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none;transform:none;contain:none;background:transparent}
 /* Immersive, automatic full-viewport question playback */
 #videoScreen.active{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;background:#000;display:flex;flex-direction:column;justify-content:stretch;align-items:stretch;text-align:left}
 #videoScreen .topline{position:absolute;top:env(safe-area-inset-top, 0px);left:0;right:0;z-index:2;margin:0;padding:12px 16px;pointer-events:none;background:linear-gradient(#0009,transparent)}
