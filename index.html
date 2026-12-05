@@ -73,6 +73,16 @@ body:has(#app.home-mode){padding:0;background:#18233d}
 @media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 3/2){.home-actions{bottom:14%}.home-status{bottom:7%}}
 @media(orientation:portrait){.home-art{height:100svh;background-size:contain;background-position:center center}.home-actions{right:5%;bottom:7%;width:43%;gap:8px}.home-status{right:5%;bottom:1%;width:43%}}
 
+/* Immersive, automatic full-viewport question playback */
+#videoScreen.active{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;background:#000;display:flex;flex-direction:column;justify-content:stretch;align-items:stretch;text-align:left}
+#videoScreen .topline{position:absolute;top:env(safe-area-inset-top, 0px);left:0;right:0;z-index:2;margin:0;padding:12px 16px;pointer-events:none;background:linear-gradient(#0009,transparent)}
+#videoScreen .topline>*{pointer-events:auto}
+#videoScreen #videoLabel{color:#fff;text-shadow:0 1px 4px #000}
+#videoScreen #endDuringVideo{background:rgba(35,45,68,.82);color:#fff;border-color:#ffffff55}
+#videoScreen .video-wrap{flex:1;min-height:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#000}
+#videoScreen video{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
+#videoScreen>p.hint{display:none}
+@media(orientation:landscape){#videoScreen .topline{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}}
 </style>
 </head>
 <body>
