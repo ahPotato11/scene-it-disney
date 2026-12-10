@@ -6,165 +6,228 @@
 <meta name="theme-color" content="#18233d">
 <title>Scene It? — Disney Edition</title>
 <style>
-:root{--navy:#18233d;--navy2:#243453;--cream:#fff7e8;--gold:#f2c66d;--muted:#b9c4d8;--ink:#17223a;--line:rgba(255,255,255,.14)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif;background:var(--navy);color:var(--cream)}
-body{min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#40547b 0%,#243453 36%,#18233d 76%);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:14px 18px;font-weight:800;letter-spacing:.04em}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#app{max-width:820px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 12px;gap:12px}
-.brand{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:900}
-.header-tag{font-size:11px;color:var(--muted);letter-spacing:.12em}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 0 28px}
-.panel{width:100%;background:rgba(13,21,39,.48);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,5vw,38px);box-shadow:0 22px 60px #0b122455;backdrop-filter:blur(8px)}
-.screen{display:none}.screen.active{display:block}
-.hero{text-align:center;padding:12px 0 24px}
-.mickey{font-size:42px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 4px 10px #0005)}
-h1{font-size:clamp(34px,8vw,58px);line-height:.98;margin:0;color:var(--cream);letter-spacing:.045em;text-shadow:0 4px 0 #0c1528}
-h1 span{display:block;color:var(--gold);font-size:.48em;letter-spacing:.16em;margin-top:12px}
-.subtitle{color:var(--muted);margin:18px 0 0;font-size:14px}
-.actions{display:grid;gap:12px;max-width:440px;margin:0 auto}
-.primary{background:var(--gold);color:#202a40;box-shadow:0 5px 0 #b88c3d}
-.secondary{background:var(--navy2);color:var(--cream);border:1px solid var(--line)}
-.danger{background:#633c4b;color:#fff}
-button:disabled{opacity:.4;cursor:not-allowed}
-.small-note{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 0}
-h2{font-size:24px;margin:0 0 8px}p.lead{color:var(--muted);margin:0 0 22px;font-size:14px;line-height:1.5}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
-.back{padding:9px 13px;background:transparent;color:var(--gold);border:1px solid var(--line);font-size:12px}
-.category-list{display:grid;gap:10px}
-.category{display:flex;align-items:center;gap:13px;background:#ffffff0b;border:1px solid var(--line);border-radius:15px;padding:14px}
-.category input{width:22px;height:22px;accent-color:var(--gold)}
-.cat-emoji{font-size:25px;width:34px;text-align:center}
-.cat-name{font-weight:800}.cat-desc{font-size:12px;color:var(--muted);margin-top:2px}
-.section{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
-.field{display:grid;gap:8px;margin:14px 0}
-label{font-size:13px;font-weight:800;color:var(--cream)}
-input[type=file],select{width:100%;background:#111d33;color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px}
-.hint{font-size:12px;color:var(--muted);line-height:1.45}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.question-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.question-item:last-child{border-bottom:0}.q-title{font-weight:700;overflow-wrap:anywhere}.q-meta{font-size:11px;color:var(--muted);margin-top:4px}
-.remove{padding:8px 10px;background:#633c4b;color:white;font-size:11px}
-.count{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--gold);font-size:12px}
-#videoScreen{width:100%;text-align:center}
-.video-wrap{background:#05080f;border-radius:18px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin:12px 0 18px}
-video{width:100%;height:100%;object-fit:contain;background:#05080f}
-#videoLabel{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:12px}
-#intermission{display:none;text-align:center}
-.countdown{font-size:clamp(54px,15vw,88px);font-weight:900;color:var(--gold);line-height:1;margin:18px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff7e8;color:#17223a;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;max-width:90%;z-index:5}
-footer{text-align:center;color:#8291ab;font-size:10px;letter-spacing:.12em;padding:12px 0 18px}
-@media(min-width:600px){.actions{grid-template-columns:1fr 1fr}.actions button:first-child{grid-column:1/-1}}
-
-/* Custom 16:9 home screen artwork and interactive overlay */
-body:has(#app.home-mode){padding:0;background:#18233d}
-#app.home-mode{max-width:none;width:100%;min-height:100svh}
-#app.home-mode>header,#app.home-mode>footer{display:none}
-#app.home-mode main{padding:0;align-items:stretch;justify-content:stretch}
-#app.home-mode .panel{width:100%;max-width:none;min-height:100svh;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
-#home{width:100%;height:100%;}
-.home-art{position:relative;width:100%;height:100svh;min-height:420px;overflow:hidden;background-color:#18233d;background-image:url("home-screen.webp");background-position:center center;background-repeat:no-repeat;background-size:contain}
-.home-actions{position:absolute;right:5.5%;bottom:9%;width:min(34%,360px);display:grid;gap:12px;margin:0}
-.home-actions button{font-size:clamp(12px,1.6vw,18px);padding:clamp(10px,1.6vw,17px);border-radius:14px;box-shadow:0 4px 0 rgba(10,15,35,.35);background:rgba(28,20,75,.92);border:2px solid #f4c7ff;color:#fff}
-.home-actions .primary{background:#5b20d8;color:#fff;border-color:#f5d6ff;box-shadow:0 4px 0 #281064}
-.home-status{position:absolute;right:5.5%;bottom:2%;width:min(34%,360px);margin:0;text-align:center;color:#fff;font-size:clamp(9px,1vw,12px);text-shadow:0 1px 4px #000;background:rgba(15,23,42,.62);border-radius:8px;padding:5px}
-#intermissionBar{z-index:2}
-@media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 3/2){.home-actions{bottom:14%}.home-status{bottom:7%}}
-@media(orientation:portrait){.home-art{height:100svh;background-size:contain;background-position:center center}.home-actions{right:5%;bottom:7%;width:43%;gap:8px}.home-status{right:5%;bottom:1%;width:43%}}
-
-/* Ensure fixed question playback is positioned against the viewport, not the blurred game panel.
-   backdrop-filter on an ancestor creates a containing block for position:fixed. */
-#app:has(#videoScreen.active){max-width:none;width:100%;min-height:0;margin:0}
-#app:has(#videoScreen.active) main{padding:0;display:block;min-height:0}
-#app:has(#videoScreen.active) .panel{width:100%;max-width:none;min-height:0;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:none;transform:none;contain:none;background:transparent}
-/* Immersive, automatic full-viewport question playback */
-#videoScreen.active{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;background:#000;display:flex;flex-direction:column;justify-content:stretch;align-items:stretch;text-align:left}
-#videoScreen .topline{position:absolute;top:env(safe-area-inset-top, 0px);left:0;right:0;z-index:2;margin:0;padding:12px 16px;pointer-events:none;background:linear-gradient(#0009,transparent)}
-#videoScreen .topline>*{pointer-events:auto}
-#videoScreen #videoLabel{color:#fff;text-shadow:0 1px 4px #000}
-#videoScreen #endDuringVideo{background:rgba(35,45,68,.82);color:#fff;border-color:#ffffff55}
-#videoScreen .video-wrap{flex:1;min-height:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#000}
-#videoScreen video{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000}
-#videoScreen>p.hint{display:none}
-@media(orientation:landscape){#videoScreen .topline{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}}
+:root{--navy:#10182c;--cream:#fff7e8;--gold:#f2c66d;--line:rgba(255,255,255,.2)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05070d;color:var(--cream);font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{width:100vw;height:100svh;display:flex;align-items:center;justify-content:center;background:#05070d}
+.stage{position:relative;width:min(100vw,177.7778svh);aspect-ratio:16/9;overflow:hidden;background:#111}
+.home-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.hit{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;padding:0}
+.hit:focus-visible{outline:3px solid #fff;outline-offset:2px;background:#ffffff18}
+#startBtn{left:39%;top:30%;width:16%;height:15%}
+#stopBtn{left:58%;top:30%;width:14%;height:15%}
+#settingsBtn{left:76%;top:30%;width:22%;height:15%}
+.libraryBtn{position:absolute;z-index:4;left:1.8%;top:57.5%;border:1px solid #fff9;background:#241044d9;color:#fff;border-radius:8px;padding:5px 10px;font-size:clamp(9px,1vw,13px);font-weight:900;letter-spacing:.06em}
+.team-area{position:absolute;z-index:2;left:1.8%;right:1.8%;top:67%;height:27.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1%}
+.team-card{min-width:0;background:rgba(10,14,28,.78);border:1px solid rgba(255,255,255,.65);border-radius:clamp(6px,1vw,14px);padding:clamp(4px,.75vw,12px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;box-shadow:0 2px 10px #0007;backdrop-filter:blur(3px)}
+.team-name{width:100%;min-width:0;background:#fff;color:#17152a;border:1px solid #e7d7ff;border-radius:5px;text-align:center;font-weight:900;font-size:clamp(9px,1.1vw,16px);padding:clamp(3px,.5vw,7px)}
+.team-score-row{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.team-score{font-size:clamp(14px,2vw,28px);font-weight:1000;color:#fff;text-shadow:0 2px 4px #000;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-controls{display:flex;gap:3px}
+.score-btn{border:0;border-radius:5px;padding:clamp(4px,.55vw,8px) clamp(5px,.75vw,11px);font-size:clamp(10px,1.15vw,16px);font-weight:1000;line-height:1}
+.score-btn.plus{background:#1f9d61;color:#fff}.score-btn.minus{background:#a93248;color:#fff}
+#status{position:absolute;z-index:4;left:35%;right:2%;top:57.7%;text-align:center;font-size:clamp(8px,.85vw,12px);color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+#settingsOverlay,#libraryOverlay{display:none;position:absolute;inset:0;z-index:10;background:rgba(5,8,20,.84);padding:3.5%;align-items:center;justify-content:center}
+#settingsOverlay.open,#libraryOverlay.open{display:flex}
+.overlay-panel{position:relative;width:100%;max-height:94%;overflow:auto;background:rgba(19,27,49,.97);border:2px solid #f2c66d;border-radius:18px;padding:clamp(12px,2vw,26px);box-shadow:0 12px 40px #000b}
+.overlay-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.overlay-heading h2{margin:0;font-size:clamp(18px,2.2vw,30px);letter-spacing:.04em}
+.close-btn{border:1px solid #fff6;background:#ffffff18;color:white;border-radius:9px;padding:8px 13px;font-weight:900}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-card{display:flex;align-items:center;gap:12px;min-height:82px;padding:12px;border:1px solid #ffffff55;border-radius:12px;background:linear-gradient(120deg,#ffffff20,#ffffff09)}
+.category-card input{width:25px;height:25px;accent-color:#f2c66d;flex:0 0 auto}
+.category-name{font-weight:1000;font-size:clamp(14px,1.6vw,20px)}
+.category-desc{font-size:clamp(10px,1vw,13px);color:#d5deef;margin-top:3px;line-height:1.35}
+.overlay-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.note{font-size:12px;color:#c6d0e2}
+.action-btn{background:#f2c66d;color:#17223a;border:0;border-radius:9px;padding:10px 18px;font-weight:1000}
+#libraryOverlay .overlay-panel{max-width:760px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-weight:800;font-size:13px}
+.field input,.field select{width:100%;background:#101a30;color:white;border:1px solid #ffffff44;border-radius:9px;padding:11px}
+.question-list{max-height:32vh;overflow:auto}
+.question-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff22;font-size:13px}
+.remove-btn{background:#7c293c;color:#fff;border:0;border-radius:7px;padding:7px 10px;font-weight:900}
+#toast{position:fixed;z-index:2000;left:50%;bottom:18px;transform:translateX(-50%);max-width:90vw;background:#fff7e8;color:#17223a;border-radius:10px;padding:10px 16px;font-weight:800;font-size:13px;display:none;box-shadow:0 4px 20px #0008}
+#videoScreen{display:none;position:fixed;inset:0;z-index:1000;background:#000;width:100vw;height:100vh;height:100dvh}
+#videoScreen.active{display:flex;flex-direction:column}
+.video-top{position:absolute;z-index:2;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px max(14px,env(safe-area-inset-left)) 12px max(14px,env(safe-area-inset-right));background:linear-gradient(#0009,transparent)}
+#videoLabel{font-size:12px;letter-spacing:.12em;font-weight:900;text-shadow:0 1px 4px #000}
+#endDuringVideo{background:#27334ee8;border:1px solid #fff7;color:white;border-radius:9px;padding:9px 12px;font-weight:900}
+#player{width:100%;height:100%;object-fit:contain;background:#000}
+@media(orientation:portrait){
+ .stage{width:100vw}
+ .team-area{grid-template-columns:repeat(2,minmax(0,1fr));top:65%;height:31%;gap:2%}
+ .team-card{padding:6px}
+ .team-name{font-size:12px}
+ .team-score{font-size:20px}
+ .score-btn{font-size:14px;padding:7px 10px}
+ #status{top:59%;left:3%;right:3%;font-size:10px}
+ .libraryBtn{top:57%;font-size:10px}
+ .settings-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div id="app" class="home-mode">
-<header><div class="brand">YOUR PERSONAL EDITION</div><div class="header-tag">MOVIE TRIVIA NIGHT</div></header>
-<main><div class="panel">
-<section id="home" class="screen active">
- <div class="home-art" role="img" aria-label="Custom Disney Scene It game artwork">
-  <div class="home-actions">
-   <button class="primary" id="startBtn">▶ &nbsp; START GAME</button>
-   <button id="settingsBtn">⚙ &nbsp; SETTINGS</button>
-   <button id="libraryBtn">▣ &nbsp; QUESTION LIBRARY</button>
+<div id="app">
+ <div class="stage" id="stage">
+  <img class="home-art" src="home-screen.png" alt="Disney, Pixar, Star Wars and Marvel Scene It home screen">
+  <!-- Transparent hit targets sit over the START, STOP and SETTINGS artwork. -->
+  <button class="hit" id="startBtn" aria-label="Start game" title="Start game"></button>
+  <button class="hit" id="stopBtn" aria-label="Stop game" title="Stop game"></button>
+  <button class="hit" id="settingsBtn" aria-label="Settings" title="Settings"></button>
+  <button class="libraryBtn" id="libraryBtn">QUESTION LIBRARY</button>
+  <div id="status">Add video questions in Question Library to get started.</div>
+  <section class="team-area" id="teamArea" aria-label="Team scoreboard"></section>
+  <div id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Category settings">
+   <div class="overlay-panel">
+    <div class="overlay-heading"><h2>CHOOSE YOUR CATEGORIES</h2><button class="close-btn" id="closeSettings">DONE ✕</button></div>
+    <div class="settings-grid" id="categorySettings"></div>
+    <div class="overlay-foot"><span class="note">Select the universes you want included. Changes save automatically.</span><button class="action-btn" id="saveSettings">SAVE SETTINGS</button></div>
+   </div>
   </div>
-  <p class="home-status" id="homeStatus">Add your video questions in the Question Library to get started.</p>
-  <div id="intermissionBar" style="display:none;position:absolute;right:5.5%;bottom:2%;width:min(34%,330px);text-align:center;background:rgba(15,23,42,.9);border:1px solid #f2c66d;border-radius:14px;padding:8px;color:#fff7e8">
-   <div style="color:#f2c66d;font-weight:900;letter-spacing:.1em;font-size:11px">NEXT QUESTION STARTS IN</div>
-   <div class="countdown" id="countdown" style="margin:5px;font-size:42px">5</div>
-   <button class="danger" id="endBtn" style="padding:8px 12px">■ &nbsp; END GAME</button>
+  <div id="libraryOverlay" role="dialog" aria-modal="true" aria-label="Question library">
+   <div class="overlay-panel">
+    <div class="overlay-heading"><h2>QUESTION LIBRARY</h2><button class="close-btn" id="closeLibrary">CLOSE ✕</button></div>
+    <div class="field"><label for="videoFiles">Choose video file(s)</label><input id="videoFiles" type="file" accept="video/*" multiple><span class="note">Select one or more clips to add to your library.</span></div>
+    <div class="field"><label for="uploadCategory">Category</label><select id="uploadCategory"><option>Disney</option><option>Pixar</option><option>Marvel</option><option>Star Wars</option></select></div>
+    <button class="action-btn" id="addVideos">＋ ADD SELECTED VIDEOS</button>
+    <div class="overlay-foot"><strong id="questionCount">0 videos</strong><span class="note">Your existing library is stored in this browser.</span></div>
+    <div class="question-list" id="questionList"></div>
+   </div>
   </div>
  </div>
-</section>
-<section id="settings" class="screen">
- <div class="topline"><div><h2>Settings</h2><p class="lead" style="margin:5px 0 0">Choose which universes can appear during the game.</p></div><button class="back" data-home>← MENU</button></div>
- <div class="category-list" id="categorySettings"></div>
- <p class="hint" style="margin-top:16px">Your selections are saved automatically. At least one category must be selected to start.</p>
-</section>
-<section id="library" class="screen">
- <div class="topline"><div><h2>Question Library</h2><p class="lead" style="margin:5px 0 0">Add the video clips you've created.</p></div><button class="back" data-home>← MENU</button></div>
- <div class="field"><label for="videoFiles">Choose video file(s)</label><input id="videoFiles" type="file" accept="video/*" multiple><div class="hint">You can select several clips at once. Each clip will be added to the category selected below.</div></div>
- <div class="field"><label for="uploadCategory">Category for selected videos</label><select id="uploadCategory"><option>Disney</option><option>Pixar</option><option>Marvel</option><option>Star Wars</option></select></div>
- <button class="primary" id="addVideos" style="width:100%">＋ ADD SELECTED VIDEOS</button>
- <div class="section"><div class="topline"><h2 style="font-size:18px;margin:0">Your questions</h2><span class="count" id="questionCount">0 videos</span></div><div id="questionList"><p class="hint">No videos added yet.</p></div></div>
-</section>
-<section id="videoScreen" class="screen">
- <div class="topline"><span id="videoLabel">QUESTION 1</span><button class="back" id="endDuringVideo">■ END GAME</button></div>
- <div class="video-wrap"><video id="player" playsinline controls></video></div>
- <p class="hint">Watch the scene and keep score in person.</p>
-</section>
-</div></main>
-<footer>DISNEY • PIXAR • MARVEL • STAR WARS</footer>
 </div>
-<div id="toast"></div>
+<section id="videoScreen">
+ <div class="video-top"><span id="videoLabel">QUESTION 1</span><button id="endDuringVideo">■ STOP GAME</button></div>
+ <video id="player" playsinline controls></video>
+</section>
+<div id="toast" role="status"></div>
 <script>
 (()=>{
-const DB_NAME='sceneItDisneyDB', STORE='questions';
+'use strict';
+const DB_NAME='sceneItDisneyDB',STORE='questions';
 const categories=[
- {name:'Disney',emoji:'🏰',desc:'Disney classics and Disney Parks'},
- {name:'Pixar',emoji:'🚗',desc:'Toy Story, Cars, Finding Nemo and more'},
- {name:'Marvel',emoji:'🦸',desc:'Marvel movies, heroes and villains'},
- {name:'Star Wars',emoji:'🚀',desc:'A galaxy far, far away'}
+ {name:'Disney',emoji:'🏰',desc:'Disney classics, animated films and Disney Parks.'},
+ {name:'Pixar',emoji:'💡',desc:'Toy Story, Cars, Finding Nemo, Inside Out and more.'},
+ {name:'Marvel',emoji:'🦸',desc:'Marvel heroes, villains, films and series.'},
+ {name:'Star Wars',emoji:'🚀',desc:'A galaxy far, far away: films, series and characters.'}
 ];
-let db,questions=[],selected=new Set(JSON.parse(localStorage.getItem('sceneItCategories')||'["Disney","Pixar","Marvel","Star Wars"]'));
-let played=new Set(),currentUrl=null,intermissionTimer=null,remaining=5,questionNumber=0;
+const defaultTeams=[1,2,3,4].map(n=>({name:'TEAM '+n,score:0}));
+let teams=loadJSON('sceneItTeams',defaultTeams);
+let selected=new Set(loadJSON('sceneItCategories',['Disney','Pixar','Marvel','Star Wars']));
+let db,questions=[],played=new Set(),sessionActive=false,questionNumber=0,currentUrl=null;
 const $=id=>document.getElementById(id);
-function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2600)}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
-function getAll(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');$('app').classList.toggle('home-mode',id==='home')}
+function loadJSON(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
+function saveTeams(){localStorage.setItem('sceneItTeams',JSON.stringify(teams))}
 function saveCategories(){localStorage.setItem('sceneItCategories',JSON.stringify([...selected]))}
-function renderCategories(){const wrap=$('categorySettings');wrap.innerHTML='';categories.forEach(c=>{const label=document.createElement('label');label.className='category';const input=document.createElement('input');input.type='checkbox';input.checked=selected.has(c.name);input.addEventListener('change',()=>{if(input.checked)selected.add(c.name);else selected.delete(c.name);saveCategories()});const icon=document.createElement('span');icon.className='cat-emoji';icon.textContent=c.emoji;const text=document.createElement('span');text.innerHTML='<span class="cat-name"></span><div class="cat-desc"></div>';text.querySelector('.cat-name').textContent=c.name;text.querySelector('.cat-desc').textContent=c.desc;label.append(input,icon,text);wrap.append(label)})}
-function refreshHome(){const eligible=questions.filter(q=>selected.has(q.category));$('homeStatus').textContent=questions.length?`${questions.length} videos in your library • ${eligible.length} available with current categories`:'Add your video questions in the Question Library to get started.';$('startBtn').disabled=eligible.length===0}
-function renderLibrary(){const list=$('questionList');$('questionCount').textContent=`${questions.length} video${questions.length===1?'':'s'}`;list.innerHTML='';if(!questions.length){list.innerHTML='<p class="hint">No videos added yet.</p>';return}questions.forEach(q=>{const item=document.createElement('div');item.className='question-item';const info=document.createElement('div');const title=document.createElement('div');title.className='q-title';title.textContent=q.name;const meta=document.createElement('div');meta.className='q-meta';meta.textContent=`${q.category} • ${(q.size/1048576).toFixed(1)} MB`;info.append(title,meta);const del=document.createElement('button');del.className='remove';del.textContent='REMOVE';del.addEventListener('click',async()=>{tx('readwrite').delete(q.id);questions=questions.filter(x=>x.id!==q.id);played.delete(q.id);renderLibrary();refreshHome();toast('Question removed')});item.append(info,del);list.append(item)})}
-async function reload(){questions=await getAll();renderLibrary();refreshHome()}
-$('settingsBtn').onclick=()=>{renderCategories();show('settings')};
-$('libraryBtn').onclick=()=>{renderLibrary();show('library')};
-document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{show('home');refreshHome()});
-$('addVideos').onclick=async()=>{const files=[...$('videoFiles').files];if(!files.length){toast('Choose at least one video first');return}const category=$('uploadCategory').value;const button=$('addVideos');button.disabled=true;button.textContent='ADDING VIDEOS…';try{for(const file of files){if(!file.type.startsWith('video/'))continue;const record={id:crypto.randomUUID(),name:file.name,category,size:file.size,blob:file,added:Date.now()};await new Promise((resolve,reject)=>{const r=tx('readwrite').add(record);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})} $('videoFiles').value='';await reload();toast(`${files.length} video(s) added`)}catch(e){toast('Could not save videos. Check available iPad storage.')}finally{button.disabled=false;button.textContent='＋ ADD SELECTED VIDEOS'}};
+function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2800)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function store(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function getAll(){return new Promise((resolve,reject)=>{const r=store().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function renderTeams(){
+ const area=$('teamArea');area.innerHTML='';
+ teams.forEach((team,index)=>{
+  const card=document.createElement('div');card.className='team-card';
+  const name=document.createElement('input');name.className='team-name';name.type='text';name.maxLength=18;name.value=team.name;name.setAttribute('aria-label',`Team ${index+1} name`);
+  name.addEventListener('change',()=>{teams[index].name=name.value.trim()||`TEAM ${index+1}`;name.value=teams[index].name;saveTeams()});
+  name.addEventListener('blur',()=>{if(!name.value.trim()){teams[index].name=`TEAM ${index+1}`;name.value=teams[index].name;saveTeams()}});
+  const row=document.createElement('div');row.className='team-score-row';
+  const score=document.createElement('div');score.className='team-score';score.textContent=Number(team.score||0).toLocaleString();
+  const controls=document.createElement('div');controls.className='score-controls';
+  const minus=document.createElement('button');minus.className='score-btn minus';minus.textContent='−100';minus.setAttribute('aria-label',`Subtract 100 points from ${team.name}`);
+  const plus=document.createElement('button');plus.className='score-btn plus';plus.textContent='+100';plus.setAttribute('aria-label',`Add 100 points to ${team.name}`);
+  minus.addEventListener('click',()=>changeScore(index,-100));plus.addEventListener('click',()=>changeScore(index,100));
+  controls.append(minus,plus);row.append(score,controls);card.append(name,row);area.append(card);
+ });
+}
+function changeScore(index,delta){teams[index].score=Math.max(0,Number(teams[index].score||0)+delta);saveTeams();renderTeams()}
+function renderCategories(){
+ const wrap=$('categorySettings');wrap.innerHTML='';
+ categories.forEach(c=>{
+  const card=document.createElement('label');card.className='category-card';
+  const input=document.createElement('input');input.type='checkbox';input.checked=selected.has(c.name);input.setAttribute('aria-label',`Include ${c.name}`);
+  input.addEventListener('change',()=>{if(input.checked)selected.add(c.name);else selected.delete(c.name);saveCategories();refreshStatus()});
+  const copy=document.createElement('div');const title=document.createElement('div');title.className='category-name';title.textContent=c.emoji+' '+c.name;
+  const desc=document.createElement('div');desc.className='category-desc';desc.textContent=c.desc;copy.append(title,desc);card.append(input,copy);wrap.append(card);
+ });
+}
+function refreshStatus(){
+ const eligible=questions.filter(q=>selected.has(q.category));
+ $('status').textContent= sessionActive
+  ? `${played.size} of ${eligible.length} selected questions played • Adjust scores, then press START for the next clip.`
+  : questions.length?`${questions.length} questions in your library • ${eligible.length} available in selected categories`:'Add video questions using QUESTION LIBRARY.';
+}
+function renderLibrary(){
+ $('questionCount').textContent=`${questions.length} video${questions.length===1?'':'s'}`;
+ const list=$('questionList');list.innerHTML='';
+ if(!questions.length){list.innerHTML='<p class="note">No videos added yet.</p>';return}
+ questions.forEach(q=>{
+  const item=document.createElement('div');item.className='question-item';
+  const title=document.createElement('span');title.textContent=`${q.name} · ${q.category}`;
+  const del=document.createElement('button');del.className='remove-btn';del.textContent='REMOVE';
+  del.addEventListener('click',async()=>{await new Promise((resolve,reject)=>{const r=store('readwrite').delete(q.id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)});questions=questions.filter(x=>x.id!==q.id);played.delete(q.id);renderLibrary();refreshStatus();toast('Question removed')});
+  item.append(title,del);list.append(item);
+ });
+}
+async function reload(){questions=await getAll();renderLibrary();refreshStatus()}
 function eligibleQuestions(){return questions.filter(q=>selected.has(q.category))}
-function pickQuestion(){let pool=eligibleQuestions().filter(q=>!played.has(q.id));if(!pool.length){played.clear();pool=eligibleQuestions()}if(!pool.length)return null;const q=pool[Math.floor(Math.random()*pool.length)];played.add(q.id);return q}
-async function playNext(){$('intermissionBar').style.display='none';const q=pickQuestion();if(!q){show('home');refreshHome();toast('No questions in the selected categories');return}questionNumber++;$('videoLabel').textContent=`QUESTION ${questionNumber} • ${q.category.toUpperCase()}`;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(q.blob);const player=$('player');player.pause();player.src=currentUrl;player.load();show('videoScreen');try{await player.play()}catch(e){toast('Tap the video to begin playback')}}
-function endGame(){clearInterval(intermissionTimer);$('intermissionBar').style.display='none';$('player').pause();$('player').removeAttribute('src');$('player').load();if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}played.clear();questionNumber=0;show('home');refreshHome()}
-function beginIntermission(){$('player').pause();remaining=5;$('countdown').textContent=remaining;$('intermissionBar').style.display='block';show('home');clearInterval(intermissionTimer);intermissionTimer=setInterval(()=>{remaining--; $('countdown').textContent=remaining;if(remaining<=0){clearInterval(intermissionTimer);$('intermissionBar').style.display='none';playNext()}},1000)}
-$('player').addEventListener('ended',beginIntermission);
-$('startBtn').onclick=()=>{played.clear();questionNumber=0;playNext()};
-$('endBtn').onclick=endGame;$('endDuringVideo').onclick=endGame;
-(async()=>{try{db=await openDB();await reload();renderCategories()}catch(e){toast('Your browser could not open local video storage. Try Safari.')}})();
+function pickQuestion(){const pool=eligibleQuestions().filter(q=>!played.has(q.id));if(!pool.length)return null;const q=pool[Math.floor(Math.random()*pool.length)];played.add(q.id);return q}
+async function playNext(){
+ const q=pickQuestion();
+ if(!q){refreshStatus();toast(eligibleQuestions().length?'All selected questions have been played. Press STOP to end this round.':'No questions in the selected categories.');return}
+ questionNumber++;$('videoLabel').textContent=`QUESTION ${questionNumber} • ${q.category.toUpperCase()}`;
+ if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
+ currentUrl=URL.createObjectURL(q.blob);
+ const player=$('player');player.pause();player.src=currentUrl;player.load();
+ $('videoScreen').classList.add('active');
+ try{await player.play()}catch(e){toast('Tap the video to begin playback')}
+}
+function returnToMenu(){
+ const player=$('player');player.pause();
+ if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
+ player.removeAttribute('src');player.load();
+ $('videoScreen').classList.remove('active');
+ refreshStatus();
+}
+function stopGame(){
+ const player=$('player');player.pause();
+ if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
+ player.removeAttribute('src');player.load();
+ $('videoScreen').classList.remove('active');
+ sessionActive=false;played.clear();questionNumber=0;
+ refreshStatus();toast('Game stopped. Press START to begin a new round.');
+}
+function startGame(){
+ if(!sessionActive){sessionActive=true;played.clear();questionNumber=0}
+ if(!eligibleQuestions().length){sessionActive=false;toast('Choose a category with videos in Question Library.');return}
+ playNext();
+}
+$('startBtn').addEventListener('click',startGame);
+$('stopBtn').addEventListener('click',stopGame);
+$('endDuringVideo').addEventListener('click',stopGame);
+$('player').addEventListener('ended',returnToMenu);
+$('settingsBtn').addEventListener('click',()=>{$('settingsOverlay').classList.add('open');renderCategories()});
+$('closeSettings').addEventListener('click',()=>{$('settingsOverlay').classList.remove('open');refreshStatus()});
+$('saveSettings').addEventListener('click',()=>{$('settingsOverlay').classList.remove('open');refreshStatus();toast('Category settings saved')});
+$('libraryBtn').addEventListener('click',()=>{$('libraryOverlay').classList.add('open');renderLibrary()});
+$('closeLibrary').addEventListener('click',()=>{$('libraryOverlay').classList.remove('open');refreshStatus()});
+$('addVideos').addEventListener('click',async()=>{
+ const files=[...$('videoFiles').files];if(!files.length){toast('Choose at least one video first.');return}
+ const category=$('uploadCategory').value,button=$('addVideos');button.disabled=true;button.textContent='ADDING…';
+ try{
+  for(const file of files){if(!file.type.startsWith('video/'))continue;const record={id:crypto.randomUUID(),name:file.name,category,size:file.size,blob:file,added:Date.now()};
+   await new Promise((resolve,reject)=>{const r=store('readwrite').add(record);r.onsuccess=resolve;r.onerror=()=>reject(r.error)});
+  }
+  $('videoFiles').value='';await reload();toast(`${files.length} video(s) added`);
+ }catch(e){toast('Could not save videos. Check iPad storage.')}
+ finally{button.disabled=false;button.textContent='＋ ADD SELECTED VIDEOS'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('settingsOverlay').classList.remove('open');$('libraryOverlay').classList.remove('open')}});
+(async()=>{try{db=await openDB();await reload();renderTeams();renderCategories()}catch(e){toast('Could not open saved video library. Please use Safari.')}})();
 })();
 </script>
 </body>
