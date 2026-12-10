@@ -17,19 +17,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .home-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .hit{position:absolute;z-index:3;background:transparent;border:0;border-radius:10px;padding:0}
 .hit:focus-visible{outline:3px solid #fff;outline-offset:2px;background:#ffffff18}
-#startBtn{left:39%;top:30%;width:16%;height:15%}
-#stopBtn{left:58%;top:30%;width:14%;height:15%}
-#settingsBtn{left:76%;top:30%;width:22%;height:15%}
-.libraryBtn{position:absolute;z-index:4;left:1.8%;top:57.5%;border:1px solid #fff9;background:#241044d9;color:#fff;border-radius:8px;padding:5px 10px;font-size:clamp(9px,1vw,13px);font-weight:900;letter-spacing:.06em}
-.team-area{position:absolute;z-index:2;left:1.8%;right:1.8%;top:67%;height:27.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1%}
-.team-card{min-width:0;background:rgba(10,14,28,.78);border:1px solid rgba(255,255,255,.65);border-radius:clamp(6px,1vw,14px);padding:clamp(4px,.75vw,12px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;box-shadow:0 2px 10px #0007;backdrop-filter:blur(3px)}
-.team-name{width:100%;min-width:0;background:#fff;color:#17152a;border:1px solid #e7d7ff;border-radius:5px;text-align:center;font-weight:900;font-size:clamp(9px,1.1vw,16px);padding:clamp(3px,.5vw,7px)}
-.team-score-row{display:flex;align-items:center;justify-content:space-between;gap:3px}
-.team-score{font-size:clamp(14px,2vw,28px);font-weight:1000;color:#fff;text-shadow:0 2px 4px #000;white-space:nowrap;font-variant-numeric:tabular-nums}
-.score-controls{display:flex;gap:3px}
-.score-btn{border:0;border-radius:5px;padding:clamp(4px,.55vw,8px) clamp(5px,.75vw,11px);font-size:clamp(10px,1.15vw,16px);font-weight:1000;line-height:1}
-.score-btn.plus{background:#1f9d61;color:#fff}.score-btn.minus{background:#a93248;color:#fff}
-#status{position:absolute;z-index:4;left:35%;right:2%;top:57.7%;text-align:center;font-size:clamp(8px,.85vw,12px);color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
+#startBtn{left:40.5%;top:33.5%;width:15.5%;height:14%}
+#stopBtn{left:60.5%;top:33.5%;width:14%;height:14%}
+#settingsBtn{left:79%;top:33.5%;width:19%;height:14%}
+.team-area{position:absolute;z-index:2;left:1.8%;right:1.8%;top:51.5%;height:19%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2%;align-items:center}
+.team-card{min-width:0;background:rgba(25,8,42,.13);border:1px solid rgba(255,255,255,.30);border-radius:10px;padding:clamp(4px,.65vw,9px);display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.65vw,9px);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.team-name{width:100%;min-width:0;background:rgba(255,255,255,.13);color:#100719;border:1px solid rgba(20,5,30,.55);border-radius:5px;text-align:center;font-weight:900;font-size:clamp(9px,1.1vw,16px);padding:clamp(3px,.45vw,6px)}
+.team-score-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.team-score{font-size:clamp(14px,1.9vw,27px);font-weight:1000;color:#100719;text-shadow:0 1px 1px #ffffff55;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-controls{display:flex;gap:4px}
+.score-btn{border:1px solid rgba(16,7,25,.7);border-radius:5px;background:rgba(255,255,255,.16);color:#100719;padding:clamp(4px,.55vw,8px) clamp(6px,.8vw,12px);font-size:clamp(10px,1.15vw,16px);font-weight:1000;line-height:1}
+.score-btn.plus,.score-btn.minus{background:rgba(255,255,255,.16);color:#100719}
+#status{position:absolute;z-index:4;left:22%;right:2%;top:48%;text-align:center;font-size:clamp(8px,.85vw,12px);color:#180823;text-shadow:0 1px 2px #ffffff66;pointer-events:none}
 #settingsOverlay,#libraryOverlay{display:none;position:absolute;inset:0;z-index:10;background:rgba(5,8,20,.84);padding:3.5%;align-items:center;justify-content:center}
 #settingsOverlay.open,#libraryOverlay.open{display:flex}
 .overlay-panel{position:relative;width:100%;max-height:94%;overflow:auto;background:rgba(19,27,49,.97);border:2px solid #f2c66d;border-radius:18px;padding:clamp(12px,2vw,26px);box-shadow:0 12px 40px #000b}
@@ -42,6 +41,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .category-name{font-weight:1000;font-size:clamp(14px,1.6vw,20px)}
 .category-desc{font-size:clamp(10px,1vw,13px);color:#d5deef;margin-top:3px;line-height:1.35}
 .overlay-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.settings-tools{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff24}
+.secondary-action{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+.danger-action{background:transparent;color:#ff9ca7;border:1px solid #d86b78;border-radius:9px;padding:10px 18px;font-weight:1000}
 .note{font-size:12px;color:#c6d0e2}
 .action-btn{background:#f2c66d;color:#17223a;border:0;border-radius:9px;padding:10px 18px;font-weight:1000}
 #libraryOverlay .overlay-panel{max-width:760px}
@@ -60,13 +62,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #player{width:100%;height:100%;object-fit:contain;background:#000}
 @media(orientation:portrait){
  .stage{width:100vw}
- .team-area{grid-template-columns:repeat(2,minmax(0,1fr));top:65%;height:31%;gap:2%}
- .team-card{padding:6px}
- .team-name{font-size:12px}
- .team-score{font-size:20px}
- .score-btn{font-size:14px;padding:7px 10px}
- #status{top:59%;left:3%;right:3%;font-size:10px}
- .libraryBtn{top:57%;font-size:10px}
+ .team-area{grid-template-columns:repeat(2,minmax(0,1fr));top:51%;height:20%;gap:2%}
+ .team-card{padding:5px}
+ .team-name{font-size:11px}
+ .team-score{font-size:18px}
+ .score-btn{font-size:12px;padding:6px 8px}
+ #status{top:47%;left:3%;right:3%;font-size:10px}
  .settings-grid{grid-template-columns:1fr}
 }
 </style>
@@ -74,12 +75,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <body>
 <div id="app">
  <div class="stage" id="stage">
-  <img class="home-art" src="home-screen.png" alt="Disney, Pixar, Star Wars and Marvel Scene It home screen">
+  <img class="home-art" src="home-screen.png" alt="Scene It? Disney Edition home screen with Disney, Pixar, Star Wars and Marvel logos">
   <!-- Transparent hit targets sit over the START, STOP and SETTINGS artwork. -->
   <button class="hit" id="startBtn" aria-label="Start game" title="Start game"></button>
   <button class="hit" id="stopBtn" aria-label="Stop game" title="Stop game"></button>
   <button class="hit" id="settingsBtn" aria-label="Settings" title="Settings"></button>
-  <button class="libraryBtn" id="libraryBtn">QUESTION LIBRARY</button>
   <div id="status">Add video questions in Question Library to get started.</div>
   <section class="team-area" id="teamArea" aria-label="Team scoreboard"></section>
   <div id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Category settings">
@@ -87,6 +87,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
     <div class="overlay-heading"><h2>CHOOSE YOUR CATEGORIES</h2><button class="close-btn" id="closeSettings">DONE ✕</button></div>
     <div class="settings-grid" id="categorySettings"></div>
     <div class="overlay-foot"><span class="note">Select the universes you want included. Changes save automatically.</span><button class="action-btn" id="saveSettings">SAVE SETTINGS</button></div>
+    <div class="settings-tools">
+     <button class="action-btn secondary-action" id="openLibraryFromSettings">▤ QUESTION LIBRARY</button>
+     <button class="danger-action" id="clearScoresBtn">CLEAR SCORES</button>
+    </div>
    </div>
   </div>
   <div id="libraryOverlay" role="dialog" aria-modal="true" aria-label="Question library">
@@ -213,7 +217,8 @@ $('player').addEventListener('ended',returnToMenu);
 $('settingsBtn').addEventListener('click',()=>{$('settingsOverlay').classList.add('open');renderCategories()});
 $('closeSettings').addEventListener('click',()=>{$('settingsOverlay').classList.remove('open');refreshStatus()});
 $('saveSettings').addEventListener('click',()=>{$('settingsOverlay').classList.remove('open');refreshStatus();toast('Category settings saved')});
-$('libraryBtn').addEventListener('click',()=>{$('libraryOverlay').classList.add('open');renderLibrary()});
+$('openLibraryFromSettings').addEventListener('click',()=>{$('settingsOverlay').classList.remove('open');$('libraryOverlay').classList.add('open');renderLibrary()});
+$('clearScoresBtn').addEventListener('click',()=>{if(!confirm('Clear all four team scores and set them to zero? Team names and questions will be kept.'))return;teams=teams.map(t=>({...t,score:0}));saveTeams();renderTeams();toast('All team scores cleared')});
 $('closeLibrary').addEventListener('click',()=>{$('libraryOverlay').classList.remove('open');refreshStatus()});
 $('addVideos').addEventListener('click',async()=>{
  const files=[...$('videoFiles').files];if(!files.length){toast('Choose at least one video first.');return}
