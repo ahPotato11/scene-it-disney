@@ -28,7 +28,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .score-controls{display:flex;gap:4px}
 .score-btn{border:1px solid rgba(16,7,25,.7);border-radius:5px;background:rgba(255,255,255,.16);color:#100719;padding:clamp(4px,.55vw,8px) clamp(6px,.8vw,12px);font-size:clamp(10px,1.15vw,16px);font-weight:1000;line-height:1}
 .score-btn.plus,.score-btn.minus{background:rgba(255,255,255,.16);color:#100719}
-#status{position:absolute;z-index:4;left:22%;right:2%;top:48%;text-align:center;font-size:clamp(8px,.85vw,12px);color:#180823;text-shadow:0 1px 2px #ffffff66;pointer-events:none}
+#status{display:none}
+.library-summary{color:#fff;font-size:clamp(10px,1vw,13px);line-height:1.35;opacity:.9;flex:1;min-width:180px}
+.library-summary strong{color:var(--gold);font-weight:1000}
+.settings-tools{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff24}
+.library-tools{display:flex;align-items:center;gap:12px;flex:1;min-width:260px;flex-wrap:wrap}
+@media(orientation:portrait){.library-tools{min-width:100%}.library-summary{min-width:150px}}
 #settingsOverlay,#libraryOverlay{display:none;position:absolute;inset:0;z-index:10;background:rgba(5,8,20,.84);padding:3.5%;align-items:center;justify-content:center}
 #settingsOverlay.open,#libraryOverlay.open{display:flex}
 .overlay-panel{position:relative;width:100%;max-height:94%;overflow:auto;background:rgba(19,27,49,.97);border:2px solid #f2c66d;border-radius:18px;padding:clamp(12px,2vw,26px);box-shadow:0 12px 40px #000b}
@@ -88,7 +93,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
     <div class="settings-grid" id="categorySettings"></div>
     <div class="overlay-foot"><span class="note">Select the universes you want included. Changes save automatically.</span><button class="action-btn" id="saveSettings">SAVE SETTINGS</button></div>
     <div class="settings-tools">
-     <button class="action-btn secondary-action" id="openLibraryFromSettings">▤ QUESTION LIBRARY</button>
+     <div class="library-tools">
+      <button class="action-btn secondary-action" id="openLibraryFromSettings">▤ QUESTION LIBRARY</button>
+      <div class="library-summary" id="librarySummary" aria-live="polite"><strong>0</strong> questions in library · <strong>0</strong> available in selected categories</div>
+     </div>
      <button class="danger-action" id="clearScoresBtn">CLEAR SCORES</button>
     </div>
    </div>
@@ -161,9 +169,8 @@ function renderCategories(){
 }
 function refreshStatus(){
  const eligible=questions.filter(q=>selected.has(q.category));
- $('status').textContent= sessionActive
-  ? `${played.size} of ${eligible.length} selected questions played • Adjust scores, then press START for the next clip.`
-  : questions.length?`${questions.length} questions in your library • ${eligible.length} available in selected categories`:'Add video questions using QUESTION LIBRARY.';
+ const total=questions.length;
+ $('librarySummary').innerHTML=`<strong>${total}</strong> question${total===1?'':'s'} in library · <strong>${eligible.length}</strong> available in selected categories`;
 }
 function renderLibrary(){
  $('questionCount').textContent=`${questions.length} video${questions.length===1?'':'s'}`;
